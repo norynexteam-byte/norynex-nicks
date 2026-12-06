@@ -3,7 +3,8 @@ version = '3.6.0'
 dependencies {
   minecraft "com.mojang:minecraft:${project.minecraft_version}"
   implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-  compileOnly files('libs/norynex-orig.jar')
+  compileOnly files("libs/norynex-orig.jar")
+  compileOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 }
 tasks.withType(JavaCompile).configureEach { it.options.release = 21; it.options.encoding = 'UTF-8' }
 tasks.register('printCp') { def cp = sourceSets.main.compileClasspath; doLast { println "CP=" + cp.asPath } }

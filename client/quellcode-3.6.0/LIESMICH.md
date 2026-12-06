@@ -32,3 +32,11 @@ Getestet in Minecraft 26.3 mit /tellraw, alt und neu nebeneinander.
 ## Bauen
 `patch-tools/assemble.sh`: nimmt die Original-Jar, wendet `restyle.py` (Texte, Version) und `cp_patch.py` (RTP) an
 und packt die kompilierten Klassen aus `src/` (Fabric Loom, MC 26.3, Java 25) mit hinein.
+
+## 3.7.0 – Neue Module (`src/extra`)
+- **Info-HUD** (HUD): FPS, Ping, Koordinaten, Richtung, Uhrzeit. Jede Zeile einzeln schaltbar, Position und Größe einstellbar.
+- **Rüstungs-HUD** (HUD): Rüstung und Hand-Items mit Haltbarkeit (grün/gelb/rot, als Zahl oder in Prozent) und Totem-Zähler.
+- **Tastenanzeige** (HUD): WASD, Leertaste, linke/rechte Maustaste mit CPS.
+- **Haltbarkeits-Warnung** (Utility): Chat-Warnung mit Ton, wenn ein Rüstungsteil oder Werkzeug unter X % fällt (Standard 15 %).
+Alle vier erscheinen über `ModulesMixin` im normalen Norynex-Menü.
+Freigeben: auf `main` mergen und `client/version.txt` auf 3.7.0 setzen.
