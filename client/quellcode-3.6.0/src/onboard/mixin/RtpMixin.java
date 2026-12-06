@@ -24,10 +24,23 @@ public abstract class RtpMixin {
         cir.setReturnValue(RtpLogic.resolve(msg, ownName(), RtpMixin::onlineName, System.currentTimeMillis()));
     }
 
+    @Inject(method = "onGameMessage", at = @At("HEAD"), remap = false)
+    private static void nrxn$line(net.minecraft.network.chat.Component c, boolean overlay, CallbackInfoReturnable<Boolean> cir) {
+        try {
+            if (!com.norynex.invisreveal.InvisConfig.flag("rtpinvsee", false)) return;
+            String msg = c.getString().replaceAll("\u00a7.", "");
+            RtpLogic.followUp(msg, ownName(), RtpMixin::onlineName, System.currentTimeMillis());
+        } catch (Throwable ignored) {}
+    }
+
     @Inject(method = "tick", at = @At("HEAD"), remap = false)
     private static void nrxn$tick(Minecraft mc, CallbackInfo ci) {
-        if (opponent != null) return;
         long now = System.currentTimeMillis();
+        String dbg = RtpLogic.takeDebugLine(now);
+        if (dbg != null) {
+            try { com.norynex.invisreveal.Ui.chat("\u00a77RTP: Gegner-Meldung ohne Namen erkannt: \u00a7f" + dbg); } catch (Throwable ignored) {}
+        }
+        if (opponent != null) return;
         String name = RtpLogic.pollPending(ownName(), RtpMixin::onlineName, now);
         if (name != null) {
             opponent = name;

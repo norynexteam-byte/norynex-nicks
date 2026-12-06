@@ -40,3 +40,11 @@ und packt die kompilierten Klassen aus `src/` (Fabric Loom, MC 26.3, Java 25) mi
 - **Haltbarkeits-Warnung** (Utility): Chat-Warnung mit Ton, wenn ein Rüstungsteil oder Werkzeug unter X % fällt (Standard 15 %).
 Alle vier erscheinen über `ModulesMixin` im normalen Norynex-Menü.
 Freigeben: auf `main` mergen und `client/version.txt` auf 3.7.0 setzen.
+
+## 3.7.0 – RTP-Invsee wieder zuverlässig
+3.6.0 war zu streng: Es wurde nur geöffnet, wenn der Gegner schon in der Tab-Liste stand. Neu:
+1. Gegner ist in der Tab-Liste -> sofort `/invsee`.
+2. Sonst bis zu 3 s auf ihn warten, danach **genau ein** Versuch mit dem Namen aus der Meldung.
+3. Ränge in Klammern (`[VIP]`) und Füllwörter (Teleport, in, hat, Name …) werden nie als Name benutzt.
+4. Kommt der Name erst in der nächsten Zeile („Gegner gefunden!“ und danach „Name: Steve“), wird er dort gefunden.
+5. Gegner-Meldung ohne erkennbaren Namen: Der Client schreibt die Zeile einmal in den Chat („RTP: Gegner-Meldung ohne Namen erkannt …“), zur Fehlersuche.
