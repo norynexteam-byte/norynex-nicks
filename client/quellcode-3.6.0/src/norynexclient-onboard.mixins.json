@@ -4,6 +4,6 @@
   "package": "com.norynex.invisreveal.onboard.mixin",
   "plugin": "com.norynex.invisreveal.fix.NrxnMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["TitleScreenMixin", "RtpMixin", "PaletteTargetsMixin", "CommandMixin", "TickMixin", "ModulesMixin", "MouseMixin"],
+  "client": ["TitleScreenMixin", "RtpMixin", "PaletteTargetsMixin", "CommandMixin", "TickMixin", "ModulesMixin", "MouseMixin", "TitleMixin"],
   "injectors": { "defaultRequire": 0 }
 }

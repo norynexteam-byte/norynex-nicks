@@ -48,3 +48,10 @@ Freigeben: auf `main` mergen und `client/version.txt` auf 3.7.0 setzen.
 3. Ränge in Klammern (`[VIP]`) und Füllwörter (Teleport, in, hat, Name …) werden nie als Name benutzt.
 4. Kommt der Name erst in der nächsten Zeile („Gegner gefunden!“ und danach „Name: Steve“), wird er dort gefunden.
 5. Gegner-Meldung ohne erkennbaren Namen: Der Client schreibt die Zeile einmal in den Chat („RTP: Gegner-Meldung ohne Namen erkannt …“), zur Fehlersuche.
+
+### RTP-Invsee: Inventar schon VOR dem Teleport
+- Auch **Titel/Untertitel** werden nach dem Gegnernamen durchsucht (Hook auf `net.minecraft.client.gui.Hud`, in 26.3 liegen Titel dort).
+- Nach „Gegner gefunden“ wird 8 s lang jede Zeile auf den Namen eines **Online-Spielers** geprüft -> sofort `/invsee`.
+- Stand der Name kurz **vorher** in einer Zeile (z. B. Titel), wird er beim „Gegner gefunden“ genommen.
+- Raten ohne Tab-Listen-Treffer nur aus eindeutigen Namens-Zeilen (genau ein Name, max. 3 Wörter), ein Versuch nach 3 s.
+- Diagnose-Zeile im Chat nur, wenn nach 8 s wirklich kein Gegner gefunden wurde.

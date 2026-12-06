@@ -29,7 +29,9 @@ public abstract class RtpMixin {
         try {
             if (!com.norynex.invisreveal.InvisConfig.flag("rtpinvsee", false)) return;
             String msg = c.getString().replaceAll("\u00a7.", "");
-            RtpLogic.followUp(msg, ownName(), RtpMixin::onlineName, System.currentTimeMillis());
+            long now = System.currentTimeMillis();
+            RtpLogic.remember(msg, now);
+            RtpLogic.followUp(msg, ownName(), RtpMixin::onlineName, now);
         } catch (Throwable ignored) {}
     }
 
