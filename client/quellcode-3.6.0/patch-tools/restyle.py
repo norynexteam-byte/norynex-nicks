@@ -56,7 +56,8 @@ src,dst=sys.argv[1],sys.argv[2]
 tot=[0,0]
 for f in glob.glob(src+'/**/*.class',recursive=True):
     rel=os.path.relpath(f,src); d=open(f,'rb').read()
-    fi = (lambda u: None) if rel.endswith('KitScreen.class') else fint
+    # Farben werden zur Laufzeit von Palette umgeleitet; statisch nur die Akzent-Paletten in Theme
+    fi = (lambda u: ((u>>24)<<24)|EXPLICIT[u&0xFFFFFF] if (u&0xFFFFFF) in EXPLICIT else None) if rel.endswith('/Theme.class') else (lambda u: None)
     nd,ci,cs=transform(d,fi,fstr)
     os.makedirs(os.path.dirname(dst+'/'+rel),exist_ok=True); open(dst+'/'+rel,'wb').write(nd)
     if ci or cs: print(rel.split('/')[-1], 'farben',ci,'texte',cs)

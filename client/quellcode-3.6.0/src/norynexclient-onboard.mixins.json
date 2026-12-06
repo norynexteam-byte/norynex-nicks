@@ -2,7 +2,8 @@
   "required": false,
   "minVersion": "0.8",
   "package": "com.norynex.invisreveal.onboard.mixin",
+  "plugin": "com.norynex.invisreveal.fix.NrxnMixinPlugin",
   "compatibilityLevel": "JAVA_21",
-  "client": ["TitleScreenMixin"],
+  "client": ["TitleScreenMixin", "RtpMixin", "PaletteTargetsMixin", "CommandMixin", "TickMixin"],
   "injectors": { "defaultRequire": 0 }
 }

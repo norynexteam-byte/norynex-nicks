@@ -31,9 +31,14 @@ public abstract class TitleScreenMixin extends Screen {
             .bounds(6, 6, 64, 20)
             .tooltip(Tooltip.create(Component.literal("Norynex-Menü öffnen (im Spiel: F7 oder /sbc)")))
             .build());
+        this.addRenderableWidget(Button.builder(Component.literal("Design"),
+                b -> this.minecraft.setScreenAndShow(new com.norynex.invisreveal.onboard.DesignScreen(self)))
+            .bounds(74, 6, 52, 20)
+            .tooltip(Tooltip.create(Component.literal("Stil, Akzentfarbe, Schrift (im Spiel: /nrxn)")))
+            .build());
         this.addRenderableWidget(Button.builder(Component.literal("?"),
                 b -> this.minecraft.setScreenAndShow(new WelcomeScreen(self)))
-            .bounds(74, 6, 20, 20)
+            .bounds(130, 6, 20, 20)
             .tooltip(Tooltip.create(Component.literal("Einführung anzeigen")))
             .build());
     }

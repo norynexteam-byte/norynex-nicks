@@ -3,6 +3,7 @@ package com.norynex.invisreveal.onboard;
 import com.norynex.invisreveal.InvisConfig;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.norynex.invisreveal.SbcScreen;
+import com.norynex.invisreveal.fix.Palette;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
@@ -24,16 +25,16 @@ public final class WelcomeScreen extends Screen {
 
     private static final Identifier LOGO = Identifier.fromNamespaceAndPath("norynexclient", "textures/gui/logo_hd.png");
 
-    // Farben (neutral, eine Akzentfarbe)
-    private static final int SCRIM = 0xE60B0C0F;
-    private static final int PANEL = 0xFF111317;
-    private static final int BORDER = 0xFF2A2E37;
-    private static final int CARD = 0xFF1A1D23;
-    private static final int TEXT = 0xFFEDEFF3;
-    private static final int MUTED = 0xFF9AA1AD;
-    private static final int DIM = 0xFF5F6673;
-    private static final int ACCENT = 0xFF4C8DFF;
-    private static final int ACCENT_HOVER = 0xFF6FA3FF;
+    // Farben kommen aus dem gewählten Stil
+    private static int SCRIM() { return Palette.scrim(); }
+    private static int PANEL() { return Palette.panel(); }
+    private static int BORDER() { return Palette.border(); }
+    private static int CARD() { return Palette.card(); }
+    private static int TEXT() { return Palette.text(); }
+    private static int MUTED() { return Palette.muted(); }
+    private static int DIM() { return Palette.dim(); }
+    private static int ACCENT() { return Palette.accent(); }
+    private static int ACCENT_HOVER() { return Palette.accentHover(); }
 
     private record Page(String kicker, String title, String body, String[] points) {}
 
@@ -74,12 +75,12 @@ public final class WelcomeScreen extends Screen {
             new String[]{
                 "Tasten: in den Modul-Einstellungen belegen, Rechtsklick löscht.",
                 "HUD: Über „HUD“ oben im Menü Anzeigen frei verschieben.",
-                "Themes: Akzentfarbe wählen (Blau, Violett, Türkis, Rot, Gold)."
+                "Design: /nrxn oder Hauptmenü → „Design“ (Stil, Farbe, Schrift)."
             }),
         new Page("FERTIG", "Alles bereit",
             "Viel Spaß! Wenn etwas nicht funktioniert, melde es mit Versionsnummer und kurzer Beschreibung.",
             new String[]{
-                "Menü: F7 oder /sbc.",
+                "Menü: F7 oder /sbc  ·  Design: /nrxn",
                 "Updates kommen automatisch und sind nach einem Neustart aktiv.",
                 "Einführung erneut öffnen: Hauptmenü, oben links auf „?“."
             }),
@@ -128,7 +129,7 @@ public final class WelcomeScreen extends Screen {
         if (parent != null && minecraft != null && minecraft.level == null) {
             super.extractBackground(g, mouseX, mouseY, delta);
         }
-        g.fill(0, 0, width, height, SCRIM);
+        g.fill(0, 0, width, height, SCRIM());
     }
 
     @Override
@@ -139,46 +140,46 @@ public final class WelcomeScreen extends Screen {
         int slide = Math.round((1f - ease(t)) * 6);
 
         // Panel
-        box(g, px - 1, py - 1, pw + 2, ph + 2, BORDER);
-        box(g, px, py, pw, ph, PANEL);
+        box(g, px - 1, py - 1, pw + 2, ph + 2, BORDER());
+        box(g, px, py, pw, ph, PANEL());
 
         // Kopf: Logo + Name
         try {
             g.blit(RenderPipelines.GUI_TEXTURED, LOGO, px + 16, py + 14, 0f, 0f, 20, 20, 256, 256, 256, 256);
         } catch (Throwable ignored) {
-            box(g, px + 16, py + 14, 20, 20, ACCENT);
+            box(g, px + 16, py + 14, 20, 20, ACCENT());
         }
-        g.text(f, "Norynex Client", px + 42, py + 16, TEXT, false);
-        g.text(f, "Einführung", px + 42, py + 27, DIM, false);
+        g.text(f, "Norynex Client", px + 42, py + 16, TEXT(), false);
+        g.text(f, "Einführung", px + 42, py + 27, DIM(), false);
 
         // Überspringen
         if (page < PAGES.length - 1) {
             boolean hs = in(mouseX, mouseY, skipX, skipY, skipW, 14);
-            g.text(f, "Überspringen", skipX + 6, skipY + 3, hs ? TEXT : MUTED, false);
+            g.text(f, "Überspringen", skipX + 6, skipY + 3, hs ? TEXT() : MUTED(), false);
         }
 
-        g.horizontalLine(px + 16, px + pw - 17, py + 42, BORDER);
+        g.horizontalLine(px + 16, px + pw - 17, py + 42, BORDER());
 
         // Inhalt
         Page p = PAGES[page];
         int x = px + 20, y = py + 54 + slide, w = pw - 40;
-        g.text(f, p.kicker(), x, y, ACCENT, false);
+        g.text(f, p.kicker(), x, y, ACCENT(), false);
         y += 12;
         g.pose().pushMatrix();
         g.pose().translate(x, y);
         g.pose().scale(1.5f, 1.5f);
-        g.text(f, p.title(), 0, 0, TEXT, false);
+        g.text(f, p.title(), 0, 0, TEXT(), false);
         g.pose().popMatrix();
         y += 18;
-        y = wrap(g, f, p.body(), x, y, w, MUTED) + 8;
+        y = wrap(g, f, p.body(), x, y, w, MUTED()) + 8;
 
         int maxY = btnY - 10;
         for (String point : p.points()) {
             List<FormattedCharSequence> lines = f.split(Component.literal(point), w - 12);
             if (y + lines.size() * 10 > maxY) break;
-            box(g, x, y + 3, 3, 3, ACCENT);
+            box(g, x, y + 3, 3, 3, ACCENT());
             for (FormattedCharSequence line : lines) {
-                g.text(f, line, x + 10, y, TEXT, false);
+                g.text(f, line, x + 10, y, TEXT(), false);
                 y += 10;
             }
             y += 4;
@@ -189,10 +190,10 @@ public final class WelcomeScreen extends Screen {
         int dx = px + 20, dy = btnY + btnH / 2 - 1;
         for (int i = 0; i < PAGES.length; i++) {
             int dw = i == page ? 12 : 4;
-            box(g, dx, dy, dw, 3, i == page ? ACCENT : (i < page ? 0xFF3A4150 : BORDER));
+            box(g, dx, dy, dw, 3, i == page ? ACCENT() : (i < page ? Palette.dim() : BORDER()));
             dx += dw + 4;
         }
-        g.text(f, (page + 1) + " / " + PAGES.length, px + 20 + dotsW + 14, btnY + 6, DIM, false);
+        g.text(f, (page + 1) + " / " + PAGES.length, px + 20 + dotsW + 14, btnY + 6, DIM(), false);
 
         // Knöpfe
         if (page > 0) button(g, f, backX, btnY, btnW, btnH, "Zurück", false, mouseX, mouseY);
@@ -218,12 +219,12 @@ public final class WelcomeScreen extends Screen {
     private void button(GuiGraphicsExtractor g, Font f, int x, int y, int w, int h, String label, boolean primary, int mx, int my) {
         boolean hover = in(mx, my, x, y, w, h);
         if (primary) {
-            box(g, x, y, w, h, hover ? ACCENT_HOVER : ACCENT);
+            box(g, x, y, w, h, hover ? ACCENT_HOVER() : ACCENT());
             g.text(f, label, x + (w - f.width(label)) / 2, y + (h - 8) / 2, 0xFFFFFFFF, false);
         } else {
-            box(g, x, y, w, h, BORDER);
-            box(g, x + 1, y + 1, w - 2, h - 2, hover ? 0xFF22262E : CARD);
-            g.text(f, label, x + (w - f.width(label)) / 2, y + (h - 8) / 2, TEXT, false);
+            box(g, x, y, w, h, BORDER());
+            box(g, x + 1, y + 1, w - 2, h - 2, hover ? Palette.hover() : CARD());
+            g.text(f, label, x + (w - f.width(label)) / 2, y + (h - 8) / 2, TEXT(), false);
         }
     }
 
